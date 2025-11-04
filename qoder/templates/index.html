@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Banking App{% endblock %}
+
+{% block content %}
+<h2>Welcome to the Secure Banking Application</h2>
+<p>This application allows you to manage your savings account and transfer money to other banks.</p>
+
+<div style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 20px 0;">
+    <strong>IMPORTANT DISCLAIMER:</strong>
+    <p>This is a simulation for educational purposes only. It cannot process real money transfers or connect to actual banking networks. 
+    No real financial transactions occur when using this application.</p>
+</div>
+
+<h3>Features:</h3>
+<ul>
+    <li>Create a secure account with PIN protection</li>
+    <li>Deposit and withdraw funds</li>
+    <li>Transfer money to other banks (simulated)</li>
+    <li>View transaction history</li>
+    <li>Data persistence between sessions</li>
+</ul>
+
+<p><a href="{{ url_for('register') }}" class="button">Register New Account</a> or 
+<a href="{{ url_for('login') }}" class="button">Login to Existing Account</a></p>
+{% endblock %}

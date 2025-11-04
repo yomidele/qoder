@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer - Wallet App{% endblock %}
+
+{% block content %}
+<h2>Transfer to Another Bank</h2>
+
+<div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 5px; margin: 20px 0;">
+    <strong>DISCLAIMER:</strong>
+    <p>This is a simulation. No real money will be transferred. In a real wallet application, this would connect to external banking networks.</p>
+</div>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    <div class="form-group">
+        {{ form.to_bank.label(for="to_bank") }}
+        {{ form.to_bank(id="to_bank", class="form-control") }}
+        {% for error in form.to_bank.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    
+    <div class="form-group">
+        {{ form.to_account_number.label(for="to_account_number") }}
+        {{ form.to_account_number(id="to_account_number", class="form-control") }}
+        {% for error in form.to_account_number.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    
+    <div class="form-group">
+        {{ form.amount.label(for="amount") }}
+        {{ form.amount(id="amount", class="form-control") }}
+        {% for error in form.amount.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    
+    <div class="form-group">
+        {{ form.description.label(for="description") }}
+        {{ form.description(id="description", class="form-control") }}
+        {% for error in form.description.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    
+    <button type="submit">Transfer</button>
+</form>
+
+<p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

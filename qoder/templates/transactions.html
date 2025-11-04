@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Banking App{% endblock %}
+
+{% block content %}
+<h2>Transaction History</h2>
+
+<h3>Account: {{ account.account_holder_name }} ({{ account.account_number }})</h3>
+
+{% if account.transaction_history %}
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Timestamp</th>
+                <th>Balance After</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in account.transaction_history|reverse %}
+                <tr>
+                    <td>{{ transaction.type|capitalize }}</td>
+                    <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                    <td>{{ transaction.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td>${{ "%.2f"|format(transaction.balance_after) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No transactions found for this account.</p>
+{% endif %}
+
+<p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

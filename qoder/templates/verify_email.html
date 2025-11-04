@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Email - Wallet App{% endblock %}
+
+{% block content %}
+<h2>Verify Your Email Address</h2>
+
+<div style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin: 20px 0;">
+    <strong>IMPORTANT:</strong>
+    <p>In a real application, a verification email would be sent to your email address. For this simulation, 
+    please use the verification token provided during registration.</p>
+</div>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="token">Verification Token:</label>
+        <input type="text" id="token" name="token" required>
+        <small>Enter the verification token provided during registration</small>
+    </div>
+    
+    <button type="submit">Verify Email</button>
+</form>
+
+<p><a href="{{ url_for('register') }}">Back to Registration</a></p>
+{% endblock %}
